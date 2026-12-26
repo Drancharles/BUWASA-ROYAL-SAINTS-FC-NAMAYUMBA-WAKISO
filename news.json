@@ -1,9 +1,5 @@
-[
-  {
-    "id": 1,
-    "title": "Happy New Year 2026! 🎉",
-    "body": "Thank you for standing with us through 2025. 2026 is our year - more wins, more goals, more joy together. From all of us, Happy New Year! Let's go! 💚⚽",
-    "date": "2026-01-01",
-    "image": ""
-  }
-]
+{
+  "id": 10,
+  "title": "Happy New Year 2026! 🎉",
+  ...
+}
