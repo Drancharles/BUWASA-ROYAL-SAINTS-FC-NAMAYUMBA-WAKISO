@@ -22,8 +22,8 @@ a{color:#f0be32}
 <div class="club">BUWASA ROYAL SAINTS FC</div>
 <h1>Log in</h1>
 <form id="f">
-<label>Phone number<input id="ph" inputmode="tel" autocomplete="tel" required></label>
-<label>Password (not one you use elsewhere)<input id="pw" type="password" minlength="4" required></label>
+<label>Email<input id="em" type="email" autocomplete="email" required></label>
+<label>Password<input id="pw" type="password" minlength="4" required></label>
 <button type="submit">Log in</button>
 <p id="msg" role="alert"></p>
 </form>
@@ -34,11 +34,11 @@ function $(i){return document.getElementById(i)}
 function scramble(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return String(h)}
 $('f').addEventListener('submit',function(e){
   e.preventDefault();
-  var phone=$('ph').value.replace(/\s/g,''), pass=scramble($('pw').value);
+  var email=$('em').value.trim().toLowerCase(), pass=scramble($('pw').value);
   try{
     var user=JSON.parse(localStorage.getItem('saint_user'));
     if(!user){$('msg').textContent='No account on this phone or browser yet. Sign up first.';return}
-    if(user.phone!==phone||user.pass!==pass){$('msg').textContent='Wrong phone number or password.';return}
+    if((user.email||'').toLowerCase()!==email||user.pass!==pass){$('msg').textContent='Wrong email or password.';return}
     localStorage.setItem('saint_logged','yes');
     window.location.href='index.html';
   }catch(err){$('msg').textContent='Your browser is blocking storage. Turn off private mode and try again.'}
