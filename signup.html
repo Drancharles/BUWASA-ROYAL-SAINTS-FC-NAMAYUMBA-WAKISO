@@ -23,9 +23,10 @@ a{color:#f0be32}
 <h1>Sign up</h1>
 <form id="f">
 <label>Full name<input id="n" autocomplete="name" required></label>
+<label>Email<input id="em" type="email" autocomplete="email" required></label>
 <label>Phone number<input id="ph" inputmode="tel" autocomplete="tel" required></label>
 <label>Password (not one you use elsewhere)<input id="pw" type="password" minlength="4" required></label>
-<p style="margin:0;font-size:.85rem">Your name and phone number are sent to the club. Under 18? Ask a parent or guardian first.</p>
+<p style="margin:0;font-size:.85rem">Your name, email and phone number are sent to the club. Under 18? Ask a parent or guardian first.</p>
 <button type="submit">Sign up</button>
 <p id="msg" role="alert"></p>
 </form>
@@ -40,14 +41,14 @@ $('f').addEventListener('submit',function(e){
   try{
     var user=JSON.parse(localStorage.getItem('saint_user'));
     if(user&&user.phone!==phone&&!confirm('Replace the account already saved on this phone?'))return;
-    localStorage.setItem('saint_user',JSON.stringify({name:$('n').value.trim(),phone:phone,pass:pass}));
+    localStorage.setItem('saint_user',JSON.stringify({name:$('n').value.trim(),phone:phone,email:$('em').value.trim(),pass:pass}));
     localStorage.setItem('saint_logged','yes');
-    var name=$('n').value.trim();
+    var name=$('n').value.trim(), email=$('em').value.trim();
     document.querySelector('button').disabled=true;$('msg').textContent='Signing you up...';
     var go=function(){window.location.href='index.html'};
     setTimeout(go,8000);
     fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:'b74a69e1-b899-457a-a3d2-156f63d64776',subject:'New website sign-up - BUWASA Royal Saints FC',from_name:'BUWASA Royal Saints FC website',name:name,phone:phone,message:'New sign-up\nName: '+name+'\nPhone: '+phone})}).then(go,go);
+      body:JSON.stringify({access_key:'b74a69e1-b899-457a-a3d2-156f63d64776',subject:'New website sign-up - BUWASA Royal Saints FC',from_name:'BUWASA Royal Saints FC website',name:name,email:email,phone:phone,message:'New sign-up\nName: '+name+'\nEmail: '+email+'\nPhone: '+phone})}).then(go,go);
   }catch(err){$('msg').textContent='Your browser is blocking storage. Turn off private mode and try again.'}
 });
 </script>
