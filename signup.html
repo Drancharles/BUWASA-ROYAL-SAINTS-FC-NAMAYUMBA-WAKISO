@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign up | BUWASA Royal Saints FC</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;box-sizing:border-box;background:#06311b;color:#fff;font:16px/1.5 system-ui,sans-serif}
+main{width:100%;max-width:360px}
+h1{margin:0 0 4px;font-size:2rem}
+.club{color:#f0be32;font-size:.8rem;letter-spacing:.12em}
+form{display:grid;gap:14px;margin-top:20px}
+label{display:grid;gap:5px;font-weight:700;font-size:.85rem}
+input{font:inherit;padding:12px;border-radius:6px;border:1px solid #4f8a68;background:#04170d;color:#fff}
+button{font:inherit;font-weight:700;padding:13px;border:0;border-radius:6px;background:#e8b21c;color:#06311b}
+a{color:#f0be32}
+#msg{color:#ffd27a;min-height:1.5em;margin:0}
+</style>
+</head>
+<body>
+<main>
+<div class="club">BUWASA ROYAL SAINTS FC</div>
+<h1>Sign up</h1>
+<form id="f">
+<label>Full name<input id="n" autocomplete="name" required></label>
+<label>Phone number<input id="ph" inputmode="tel" autocomplete="tel" required></label>
+<label>Password (not one you use elsewhere)<input id="pw" type="password" minlength="4" required></label>
+<p style="margin:0;font-size:.85rem">Your name and phone number are sent to the club. Under 18? Ask a parent or guardian first.</p>
+<button type="submit">Sign up</button>
+<p id="msg" role="alert"></p>
+</form>
+<p>Already signed up? <a href="login.html">Log in</a></p>
+</main>
+<script>
+function $(i){return document.getElementById(i)}
+function scramble(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return String(h)}
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var phone=$('ph').value.replace(/\s/g,''), pass=scramble($('pw').value);
+  try{
+    var user=JSON.parse(localStorage.getItem('saint_user'));
+    if(user&&user.phone!==phone&&!confirm('Replace the account already saved on this phone?'))return;
+    localStorage.setItem('saint_user',JSON.stringify({name:$('n').value.trim(),phone:phone,pass:pass}));
+    localStorage.setItem('saint_logged','yes');
+    var name=$('n').value.trim();
+    document.querySelector('button').disabled=true;$('msg').textContent='Signing you up...';
+    var go=function(){window.location.href='index.html'};
+    setTimeout(go,8000);
+    fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:'b74a69e1-b899-457a-a3d2-156f63d64776',subject:'New website sign-up - BUWASA Royal Saints FC',from_name:'BUWASA Royal Saints FC website',name:name,phone:phone,message:'New sign-up\nName: '+name+'\nPhone: '+phone})}).then(go,go);
+  }catch(err){$('msg').textContent='Your browser is blocking storage. Turn off private mode and try again.'}
+});
+</script>
+</body>
+</html>
